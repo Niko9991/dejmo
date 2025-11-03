@@ -1,0 +1,135 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+table, th, td {
+border: 1px solid;
+border-color: blue;
+}
+/* applied to the <td> (table data) and <th> (table header) */
+
+table {
+width: 50%;
+}
+
+th {
+height: 20px;
+padding-top: 4px;
+padding-bottom: 4px;
+background-color: #112270;
+color: rgb(243, 239, 240);
+}
+
+td {
+padding-left: 6px;
+padding-top: 4px;
+padding-bottom: 4px;
+/*odmakne tekst od border */
+}
+
+table {
+/*margin odmakne tabelo od roba */
+margin-top: 10px;
+margin-left: 100px;
+/* colapse prepreci dvojne border*/
+border-collapse: collapse;
+}
+/* spremeni barvo vrstice */
+tr:nth-child(even) {
+background-color: #0b8047;
+color: rgb(246, 244, 242);
+}
+
+.topnav {
+overflow: hidden;
+background-color: #112270;
+}
+
+.tableone {
+width: 50%;
+border: 2px solid blue;
+background-color: lightblue;
+}
+
+.tableone th {
+background-color: darkblue;
+color: white;
+}
+
+.topnav {
+display: flex; /* Align items horizontally */
+justify-content: flex-start; /* Distribute items evenly across the navbar */
+color: #f6f4f5;
+background-color: #333; /* Add a background color for visibility */
+padding: 14px 16px;
+font-size: 17px;
+}
+
+.topnav a { /* Ensure links are styled correctly */
+color: #f6f4f5;
+text-align: left;
+text-decoration: none;
+padding: 14px 16px;
+}
+
+.topnav a:hover {
+background-color: #ddd;
+color: rgb(156, 109, 51);
+}
+
+.topnav .active {
+background-color: #04AA6D;
+color: white;
+}
+
+/* Hide icon links if necessary */
+.topnav .icon {
+display: none;
+}
+
+
+article {
+background-color: lightgrey;
+width: 300px;
+border: 15px solid green;
+padding: 50px;
+margin: 20px;
+}
+body {
+background-color: rgb(152, 153, 153);
+}
+
+h1 {
+color: rgb(4, 16, 68);
+text-align: left;
+}
+
+h2 {
+color: rgb(32, 26, 22);
+font-size: medium;
+}
+.button {
+margin-top: 20px;
+
+margin-right: 20x;
+border: none;
+color: white;
+padding: 10px 12px;
+text-align: center;
+text-decoration: none;
+display: inline-block;
+font-size: 16px;
+cursor: pointer;
+}
+
+.button1 {background-color: #04AA6D; color: #333;} /* Green */
+.button2 {background-color: #008CBA; color: #ddd;} /* Blue */
+.button3 {background-color: #f44336;} /* Red */ 
+.button4 {background-color: #e7e7e7; color: black;} /* Gray */ 
+.button5 {background-color: #555555;} /* Black */

@@ -1,0 +1,12 @@
+<p style="color: green"><%= notice %></p>
+<h1>nalogas/show.html.erb</h1>
+<br>
+<%= render @naloga %>
+
+
+<div>
+  <%= link_to "Edit this naloga", edit_goal_naloga_path(@goal, @naloga) %> |
+  <%= link_to "Back to goal", goal_path(@goal) %>
+
+  <%= button_to "Destroy this naloga", [@goal, @naloga], method: :delete, data: { confirm: "Are you sure?" } %>
+</div>

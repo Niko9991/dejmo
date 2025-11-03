@@ -1,0 +1,32 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Goals" %>
+
+<h1>Goals Index html.erb</h1>
+
+<div id="goals">
+ 
+    <table>
+    <tr>
+    <th>Goal Id</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Actions</th>
+    <th>Show this goal?</th>
+    </tr>
+    <% @goals.each do |goal| %>
+      <% if goal.status == "active" %>
+       <tr>
+       <td><%= goal.id %></td>
+       <td><%= goal.name %></td>
+       <td><%= goal.description %></td>
+       <td><%= goal.nalogas_count %></td>
+       <td><%= link_to "Show this goal", goal %></td>
+       </tr>
+      <% end %>
+    <% end %>
+     </table>
+</div>
+
+<%= link_to "New goal", new_goal_path %>
+

@@ -1,0 +1,45 @@
+
+
+<%= form_with(model: [@goal, @naloga]) do |form| %>
+  <% if naloga.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(naloga.errors.count, "error") %> prohibited this naloga from being saved:</h2>
+
+      <ul>
+        <% naloga.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :week, style: "display: block" %>
+    <%= form.number_field :week %>
+  </div>
+
+  <div>
+    <%= form.label :description, style: "display: block" %>
+    <%= form.text_field :description %>
+  </div>
+
+  <div>
+    <%= form.label :comment, style: "display: block" %>
+    <%= form.textarea :comment %>
+  </div>
+
+  <div>
+    <%= form.label :completed %>
+    <%= form.check_box :completed %>
+  </div>
+
+
+  <div>
+    <%= form.label :goal_id, style: "display: block" %>
+    <%= form.text_field :goal_id %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

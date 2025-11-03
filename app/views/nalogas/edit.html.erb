@@ -1,0 +1,14 @@
+<% content_for :title, "Editing naloga" %>
+
+<h1>Editing naloga</h1>
+
+<%= render "form", naloga: @naloga %>
+
+<br>
+
+<div>
+  
+  <%= link_to "Back to goals", goal_path(@goal) %>
+
+  <%= button_to "Destroy this naloga", [@goal, @naloga], method: :delete, data: { confirm: "Are you sure?" } %>
+</div>

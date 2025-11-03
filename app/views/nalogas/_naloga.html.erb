@@ -1,0 +1,35 @@
+<div id="<%= dom_id naloga %>">
+  <p>
+    <strong>Week:</strong>
+    <%= naloga.week %>
+  </p>
+
+  <p>
+    <strong>Description:</strong>
+    <%= naloga.description %>
+  </p>
+
+  <p>
+    <strong>Comment:</strong>
+    <%= naloga.comment %>
+  </p>
+
+<p>
+  <strong>Status:</strong>
+  <%= @naloga.completed? ? "✅ Completed" : "⏳ In progress" %>
+</p>
+
+   <%= button_to(
+      @naloga.completed? ? "Mark as Incomplete" : "Mark as Completed",
+      toggle_completed_goal_naloga_path(@goal, @naloga),
+      method: :patch,
+      class: "bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded"
+    ) %>
+
+
+  <p>
+    <strong>Goal:</strong>
+    <%= naloga.goal_id %>
+  </p>
+
+</div>

@@ -1,0 +1,14 @@
+<<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Nalogas" %>
+
+<h1>Nalogas</h1>
+
+<div id="nalogas">
+  <% @nalogas.each do |naloga| %>
+    <%= render naloga %>
+    <p>
+      <%= link_to "Show this naloga", goal_naloga_path(goal_id, naloga) %>
+    </p>
+  <% end %>
+</div>
