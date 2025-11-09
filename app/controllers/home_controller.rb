@@ -4,4 +4,10 @@ class HomeController < ApplicationController
 
   def razlaga
   end
+
+  def starina
+  end
+
+  def stari
+  end
 end

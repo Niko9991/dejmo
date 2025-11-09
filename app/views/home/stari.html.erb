@@ -1,0 +1,15 @@
+
+<!-- Archived goals -->
+<h2 class="text-xl font-semibold mb-2 text-gray-600">Archived Goals</h2>
+<div id="archived_goals">
+
+<% @goals.each do |goal| %>
+      <% if goal.status == "archived" %>
+        <div class="border p-3 rounded mb-2 opacity-70">
+          <strong><%= goal.name %></strong><br>
+          Status: <%= goal.status %><br>
+           <%= link_to "Show", goal_path(goal), class: "text-blue-500" %>
+        </div>
+      <% end %>
+    <%end%>
+<%end%>

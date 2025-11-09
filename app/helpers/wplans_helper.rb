@@ -1,0 +1,2 @@
+module WplansHelper
+end

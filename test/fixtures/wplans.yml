@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  year: 1
+  week_number: 1
+  goal_one: one
+  goal_two: one
+  goal_three: one
+
+two:
+  year: 1
+  week_number: 1
+  goal_one: two
+  goal_two: two
+  goal_three: two

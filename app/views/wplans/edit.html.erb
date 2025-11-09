@@ -1,0 +1,12 @@
+<% content_for :title, "Editing wplan" %>
+
+<h1>Editing wplan</h1>
+
+<%= render "form", wplan: @wplan %>
+
+<br>
+
+<div>
+  <%= link_to "Show this wplan", @wplan %> |
+  <%= link_to "Back to wplans", wplans_path %>
+</div>

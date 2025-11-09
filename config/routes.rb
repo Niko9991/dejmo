@@ -1,6 +1,7 @@
 
 
 Rails.application.routes.draw do
+  resources :wplans
   resources :goals do
   resources :nalogas do
     member do
@@ -8,8 +9,13 @@ Rails.application.routes.draw do
     end
   end
 end
+resources :goals do
+  post :add_to_wplan, on: :member
+end
 
 
+  get "home/starina"
+  get "home/stari"
   get "home/razlaga"
   root "home#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

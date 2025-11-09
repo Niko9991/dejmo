@@ -1,2 +1,8 @@
 <h1>Home#razlaga</h1>
 <p>Find me in app/views/home/razlaga.html.erb</p>
+
+
+<p>
+  <%= link_to "Active goals", goals_path(status: "active") %> |
+  <%= link_to "Archived goals", goals_path(status: "archived") %>
+</p>

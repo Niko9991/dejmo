@@ -1,0 +1,35 @@
+<p style="color: green"><%= notice %></p>
+
+
+<h1>Goals/Show.html.erb</h1>
+
+<% @goal.each do |goal| %>
+<% if @goal.status == "archived" %>
+<%= render @goal %>
+
+<div>
+  <%= link_to "Edit this goal", edit_goal_path(@goal) %> |
+  <%= link_to "Back to goals", goals_path %>
+
+  <%= button_to "Destroy this goal", @goal, method: :delete %>
+</div>
+
+<h2>Naloge</h2>
+
+<% if @goal.nalogas.present? %>
+<ul>
+<% @goal.nalogas.each do |naloga| %>
+<li>
+<strong><%= naloga.description %></strong>
+(Week: <%= naloga.week %>)
+<%= link_to "Show", goal_naloga_path(@goal, naloga) %> |
+<%= link_to "Edit", edit_goal_naloga_path(@goal, naloga) %> |
+
+</li>
+<% end %>
+
+</ul>
+
+<% end %>
+<% end %>
+<% end %>

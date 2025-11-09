@@ -79,8 +79,8 @@ before_action :set_goal, only: %i[new create show edit update destroy]
     end
 
      def set_week
-     cas = Time.now
-     @week = (cas.strftime("%V").to_i + 1) % 53
+      cas = Time.now
+      @week = (cas.strftime("%V").to_i + 1) % 53
       @week = 1 if @week == 0  # wrap around to week 1 if we pass 52
      end
 end

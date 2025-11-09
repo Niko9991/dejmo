@@ -1,0 +1,38 @@
+<p style="color: green"><%= notice %></p>
+
+
+<h1>Goals/Show.html.erb</h1>
+
+  <% @goals.each do |goal| %>
+
+<% if @goal.status == "archived" %>
+<%= render @goal %>
+
+
+
+<h2>Naloge</h2>
+
+<% if @goal.nalogas.present? %>
+<ul>
+<% @goal.nalogas.each do |naloga| %>
+<li>
+<strong><%= naloga.description %></strong>
+(Week: <%= naloga.week %>)
+<%= link_to "Show", goal_naloga_path(@goal, naloga) %> |
+<%= link_to "Edit", edit_goal_naloga_path(@goal, naloga) %> |
+<%= link_to "Delete", goal_naloga_path(@goal, naloga),
+method: :delete,
+data: { confirm: "Are you sure?" } %>
+</li>
+<% end %>
+
+</ul>
+<%= link_to "New action", new_goal_naloga_path(@goal)%>
+<% else %>
+<p>No naloge yet.</p>
+<%= link_to "New action", new_goal_naloga_path(@goal)%>
+<% end %>
+<% else %>
+<p>Goal is arhieved</p>
+<% end %>
+<% end %>

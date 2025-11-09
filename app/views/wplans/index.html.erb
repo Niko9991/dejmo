@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Wplans" %>
+
+<h1>Wplans</h1>
+
+<div id="wplans">
+  <% @wplans.each do |wplan| %>
+    <%= render wplan %>
+    <p>
+      <%= link_to "Show this wplan", wplan %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New wplan", new_wplan_path %>
