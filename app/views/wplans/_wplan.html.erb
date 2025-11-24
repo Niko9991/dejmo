@@ -1,27 +1,33 @@
 <div id="<%= dom_id wplan %>">
+  
   <p>
     <strong>Year:</strong>
     <%= wplan.year %>
   </p>
-
-  <p>
+<p>
     <strong>Week number:</strong>
     <%= wplan.week_number %>
   </p>
-
-  <p>
-    <strong>Goal one:</strong>
-    <%= wplan.goal_one_id %>
-  </p>
-
-  <p>
-    <strong>Goal two:</strong>
-    <%= wplan.goal_two_id %>
-  </p>
-
-  <p>
-    <strong>Goal three:</strong>
-    <%= wplan.goal_three_id %>
-  </p>
-
-</div>
+  <table class="tableone">
+    <thead>
+      
+      <th>Goal ID</th>
+      <th>Goal name</th>
+      <th>Link to the goal</th>
+    </thead>
+    <tr>
+      <td><%= wplan.goal_one_id %></td>
+            <td><%= link_to "Show goal", goal_path(:goal) %></td>
+    </tr>
+    <tr>
+      <td><%= wplan.goal_two_id %></td>
+            <td><%= link_to "Show goal", goal_path(goal) %></td>
+    </tr>
+    <tr>
+      <td><%= wplan.goal_three_id %></td>
+      
+      <td><%= link_to "Show goal", goal_path(goal) %></td>
+    </tr>
+ 
+    
+ 

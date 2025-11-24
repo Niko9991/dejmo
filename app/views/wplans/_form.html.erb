@@ -1,9 +1,12 @@
-<%= form_with(model: wplan) do |form| %>
-  <% if wplan.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(wplan.errors.count, "error") %> prohibited this wplan from being saved:</h2>
+<%= form_with(model: wplan, class: "space-y-6 max-w-xl mx-auto p-6 bg-white shadow-md rounded-lg") do |form| %>
 
-      <ul>
+  <% if wplan.errors.any? %>
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+      <h2 class="font-semibold mb-2">
+        <%= pluralize(wplan.errors.count, "error") %> prevented this Weekly Plan from being saved:
+      </h2>
+
+      <ul class="list-disc list-inside">
         <% wplan.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,32 +14,47 @@
     </div>
   <% end %>
 
+  <!-- YEAR -->
   <div>
-    <%= form.label :year, style: "display: block" %>
-    <%= form.number_field :year %>
+    <%= form.label :year, class: "block font-medium text-gray-700" %>
+    <%= form.number_field :year,
+          class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
   </div>
 
+  <!-- GOAL ONE -->
   <div>
-    <%= form.label :week_number, style: "display: block" %>
-    <%= form.number_field :week_number %>
+    <%= form.label :goal_one_id, "Goal One", class: "block font-medium text-gray-700" %>
+    <%= form.collection_select :goal_one_id,
+          Goal.where(status: "active"),
+          :id, :name,
+          { prompt: "Select goal one" },
+          class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
   </div>
 
+  <!-- GOAL TWO -->
   <div>
-    <%= form.label :goal_one_id, style: "display: block" %>
-    <%= form.text_field :goal_one_id %>
+    <%= form.label :goal_two_id, "Goal Two", class: "block font-medium text-gray-700" %>
+    <%= form.collection_select :goal_two_id,
+          Goal.where(status: "active"),
+          :id, :name,
+          { prompt: "Select goal two" },
+          class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
   </div>
 
+  <!-- GOAL THREE -->
   <div>
-    <%= form.label :goal_two_id, style: "display: block" %>
-    <%= form.text_field :goal_two_id %>
+    <%= form.label :goal_three_id, "Goal Three", class: "block font-medium text-gray-700" %>
+    <%= form.collection_select :goal_three_id,
+          Goal.where(status: "active"),
+          :id, :name,
+          { prompt: "Select goal three" },
+          class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
   </div>
 
-  <div>
-    <%= form.label :goal_three_id, style: "display: block" %>
-    <%= form.text_field :goal_three_id %>
+  <!-- SUBMIT BUTTON -->
+  <div class="pt-4">
+    <%= form.submit "Save Weekly Plan",
+          class: "px-6 py-2 bg-blue-600 text-white rounded-md shadow hover:bg-blue-700" %>
   </div>
 
-  <div>
-    <%= form.submit %>
-  </div>
 <% end %>

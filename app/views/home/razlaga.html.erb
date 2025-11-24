@@ -3,6 +3,14 @@
 
 
 <p>
-  <%= link_to "Active goals", goals_path(status: "active") %> |
-  <%= link_to "Archived goals", goals_path(status: "archived") %>
+  <%= link_to "Active goals", goals_path(status: "active"), class: "button button2" %> |
+  <%= link_to "Archived goals", goals_path(status: "archived"), class: "button button3" %>
+</p>
+
+<p>
+   <%= button_to "B tests", goals_path, class: "button button1" %>
+   <%= button_to "B tests", goals_path, class: "button button2" %>
+   <%= button_to "B tests", goals_path, class: "button button3" %>
+   <%= button_to "B tests", goals_path, class: "button button4" %>
+   <%= button_to "B tests", goals_path, class: "button button5" %>
 </p>

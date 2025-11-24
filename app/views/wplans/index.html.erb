@@ -1,16 +1,54 @@
-<p style="color: green"><%= notice %></p>
 
-<% content_for :title, "Wplans" %>
-
-<h1>Wplans</h1>
-
-<div id="wplans">
-  <% @wplans.each do |wplan| %>
-    <%= render wplan %>
-    <p>
-      <%= link_to "Show this wplan", wplan %>
-    </p>
-  <% end %>
+ <div class="w-full flex justify-center mt-6">
+  <div class="p-6 bg-blue-500 text-white text-center rounded-lg w-80">
+    Weekly Plans Dashboard
+  </div>
 </div>
+   
+ <!-- alternativ temu gor je:
+ <div class="p-6 bg-blue-500 text-white text-center rounded-lg w-80 mx-auto mt-6">
+  Weekly Plans Dashboard
 
-<%= link_to "New wplan", new_wplan_path %>
+</div>-->
+
+
+
+<table class="table-auto border border-gray-300 w-90">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="border px-4 py-2">Week</th>
+      <th class="border px-4 py-2">Year</th>
+      <th class="border px-4 py-2">Goal 1</th>
+      <th class="border px-4 py-2">Goal 2</th>
+      <th class="border px-4 py-2">Goal 3</th>
+      <th class="border px-4 py-2">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @wplans.each do |wplan| %>
+      <tr>
+        <td class="border px-4 py-2"><%= wplan.week_number %></td>
+        <td class="border px-4 py-2"><%= wplan.year %></td>
+
+        <% [wplan.goal_one, wplan.goal_two, wplan.goal_three].each do |goal| %>
+          <td class="border px-4 py-2">
+            <% if goal %>
+              <%= link_to goal.name, goal_path(goal) %>
+            <% else %>
+              <em>—</em>
+            <% end %>
+          </td>
+        <% end %>
+
+        <td class="border px-4 py-2">
+          
+          <%= link_to "Edit", edit_wplan_path(wplan), class: "btn btn-small" %> |
+          <%= link_to "Delete", wplan_path(wplan),
+                method: :delete,
+                data: { confirm: "Are you sure?" },
+                class: "btn btn-small" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

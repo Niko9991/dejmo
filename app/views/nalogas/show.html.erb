@@ -5,8 +5,8 @@
 
 
 <div>
-  <%= link_to "Edit this naloga", edit_goal_naloga_path(@goal, @naloga) %> |
-  <%= link_to "Back to goal", goal_path(@goal) %>
+  <%= link_to "Edit this naloga", edit_goal_naloga_path(@goal, @naloga), class: "bg-grey-500 hover:bg-blue-600 text-white px-3 py-1 rounded" %> |
+  <%= link_to "Back to goal", goal_path(@goal), class: "bg-blue-500 hover:bg-green-800 text-white px-3 py-1 rounded" %>
 
-  <%= button_to "Destroy this naloga", [@goal, @naloga], method: :delete, data: { confirm: "Are you sure?" } %>
+  <%= button_to "Destroy this naloga", [@goal, @naloga], method: :delete, data: { confirm: "Are you sure?" }, class: "bg-blue-200 hover:bg-blue-600 text-red px-3 py-1 rounded" %>
 </div>

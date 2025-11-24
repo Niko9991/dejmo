@@ -1,62 +1,106 @@
-<p style="color: green"><%= notice %></p>
+<p class="text-green-600"><%= notice %></p>
 
-<h1>Goal Details</h1>
+<h1 class="text-2xl font-bold mb-4">Goal Details</h1>
 
-<%= render @goal %>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-<% if @goal.status == "active" %>
-  <div style="margin-top: 1em;">
-    <%= link_to "Edit this goal", edit_goal_path(@goal) %> |
-    <%= link_to "Back to goals", goals_path %> |
-    <%= button_to "Destroy this goal", @goal, method: :delete, data: { confirm: "Are you sure?" } %>
-  </div>
+  <!-- LEFT COLUMN: GOAL DETAILS -->
+  <div class="space-y-4">
 
-  <hr>
+    <%= render @goal %>
 
-  <!-- 🔹 Add this goal to current week's plan -->
-  <div style="margin: 1em 0;">
-    <%= button_to "Add this goal to current week's plan",
-        add_to_wplan_goal_path(@goal),
-        method: :post,
-        class: "btn btn-blue",
-        data: { turbo: false } %>
-  </div>
+    <% if @goal.status == "active" %>
+      <div class="space-x-2">
+        <%= link_to "Edit this goal", edit_goal_path(@goal), class: "button button1" %>
+        <%= link_to "Back to goals", goals_path, class: "button button2" %>
+      </div>
 
-  <hr>
+      <hr>
 
-  <!-- 🔹 Week filter -->
-  <h2>Actions (Naloge)</h2>
+      <!-- Add goal to weekly plan -->
+      <div>
+        <%= button_to "Add this goal to current week's plan",
+            add_to_wplan_goal_path(@goal),
+            method: :post,
+            class: "button button1" %>
+      </div>
 
-  <div style="margin-bottom: 1em;">
-    <%= link_to "This week", goal_path(@goal, week: Date.today.cweek), class: "btn btn-small" %>
-
-    <%= form_with url: goal_path(@goal), method: :get, local: true, style: "display:inline-block; margin-left:1em;" do %>
-      <label for="week">Select week:</label>
-      <%= number_field_tag :week, params[:week], in: 1..53, style: "width: 4em;" %>
-      <%= submit_tag "Show", class: "btn btn-small" %>
+    <% else %>
+      <p class="text-gray-600">Goal is archived</p>
     <% end %>
+
   </div>
 
-  <% if @goal.nalogas.present? %>
-    <ul>
-      <% @goal.nalogas.each do |naloga| %>
-        <li>
-          <strong><%= naloga.description %></strong>
-          (Week: <%= naloga.week %>)
-          <%= link_to "Show", goal_naloga_path(@goal, naloga) %> |
-          <%= link_to "Edit", edit_goal_naloga_path(@goal, naloga) %> |
-          <%= link_to "Delete", goal_naloga_path(@goal, naloga),
-              method: :delete,
-              data: { confirm: "Are you sure?" } %>
-        </li>
-      <% end %>
-    </ul>
-    <%= link_to "New action", new_goal_naloga_path(@goal) %>
-  <% else %>
-    <p>No naloge yet.</p>
-    <%= link_to "New action", new_goal_naloga_path(@goal) %>
-  <% end %>
+  <!-- RIGHT COLUMN: NALOGAS (ACTIONS) -->
+  <div>
 
-<% else %>
-  <p>Goal is archived</p>
+    <% if @goal.status == "active" %>
+<!-- COLLAPSIBLE NALOGA SECTION -->
+    <div x-data="{ open: true }" class="mt-6 max-w-xl mx-auto">
+
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-semibold">Actions (Naloge)</h2>
+
+        <button
+          @click="open = !open"
+          class="px-3 py-1 text-sm bg-gray-200 rounded hover:bg-gray-300"
+        >
+          <span x-show="open">Hide</span>
+          <span x-show="!open">Show</span>
+        </button>
+      </div>
+
+  <!-- Collapsible content -->
+  <div x-show="open" x-collapse>
+
+    <!-- Week filter -->
+    <div class="mb-3 flex items-center space-x-3">
+      <%= link_to "This week",
+          goal_path(@goal, week: Date.today.cweek),
+          class: "button button4" %>
+
+      <%= form_with url: goal_path(@goal), method: :get, local: true,
+          class: "flex items-center space-x-2" do %>
+
+        <label for="week" class="text-sm">Week:</label>
+
+        <%= number_field_tag :week, params[:week], in: 1..53,
+             class: "border rounded w-14 px-2 py-1 text-sm" %>
+
+        <%= submit_tag "Show", class: "button button4 text-sm" %>
+      <% end %>
+    </div>
+
+    <!-- Naloga items -->
+    <% if @goal.nalogas.present? %>
+      <ul class="space-y-2">
+        <% @goal.nalogas.each do |naloga| %>
+
+          <li class="p-2 border rounded bg-gray-50 text-sm">
+            <strong><%= naloga.description %></strong>
+            <span class="text-gray-500 ml-1">(Week <%= naloga.week %>)</span>
+
+            <div class="mt-1 space-x-2">
+              <%= link_to "Show", goal_naloga_path(@goal, naloga), class: "button button4 text-xs" %>
+              <%= link_to "Edit", edit_goal_naloga_path(@goal, naloga), class: "button button2 text-xs" %>
+              <%= link_to "Delete", goal_naloga_path(@goal, naloga),
+                  method: :delete,
+                  data: { confirm: "Are you sure?" },
+                  class: "button button3 text-xs" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+
+      <div class="mt-3">
+        <%= link_to "New action", new_goal_naloga_path(@goal), class: "button button1 text-sm" %>
+      </div>
+
+    <% else %>
+      <p class="text-gray-600 text-sm mb-3">No naloge yet.</p>
+      <%= link_to "New action", new_goal_naloga_path(@goal), class: "button button1 text-sm" %>
+    <% end %>
+
+  </div>
+</div>
 <% end %>

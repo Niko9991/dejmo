@@ -1,14 +1,24 @@
+<%= render "selectweek" %>
 
+<% if @wplan.present? %>
+  <h3>Week <%= @wplan.week_number %>, <%= @wplan.year %></h3>
 
-
-<h2>Week <%= @week %>, <%= @year %></h2>
-
-<% if @goals.any? %>
-  <ul>
-    <% @goals.each do |goal| %>
-      <li><%= link_to goal.name, goal_path(goal) %></li>
-    <% end %>
-  </ul>
+  <% if @wplan.goals.any? %>
+  
+    <h4>Goals:</h4>
+    <dl>
+      <% @wplan.goals.each do |goal| %>
+        <dt><%= goal.name %></dt> <!-- or goal.name, depending on your column -->
+        <td><%= link_to "Show goal", goal_path(goal)%></td>
+      <% end %>
+    </dl>
+  <% else %>
+    <p>No goals assigned for this week.</p>
+  <% end %>
 <% else %>
-  <p>No goals selected for this week.</p>
+  <% if @week_number.present? %>
+    <p>No plan found for week <%= @week_number %>.</p>
+  <% else %>
+    <p>Please select a week above.</p>
+  <% end %>
 <% end %>

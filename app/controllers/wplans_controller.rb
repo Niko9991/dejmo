@@ -8,7 +8,15 @@ class WplansController < ApplicationController
 
   # GET /wplans/1 or /wplans/1.json
   def show
+  @week_number = params[:week].to_i if params[:week].present?
+  @wplan = Wplan.find_by(week_number: @week_number)
+
+  unless @wplan
+    flash.now[:notice] = "No plan found for week #{@week_number}"
   end
+  end
+
+
 
   # GET /wplans/new
   def new

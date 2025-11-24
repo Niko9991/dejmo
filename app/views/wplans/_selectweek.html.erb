@@ -1,0 +1,5 @@
+<%= form_with url: request.path, method: :get, local: true do %>
+  <label for="week">Select week:</label>
+  <%= number_field_tag :week, params[:week], in: 1..53, style: "width: 4em;" %>
+  <%= submit_tag "Show", class: "btn btn-small" %>
+<% end %>
