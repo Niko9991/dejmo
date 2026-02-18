@@ -1,7 +1,15 @@
 
 <div class = "topnav" >
-    <%= link_to "home", root_path %> 
-    <%= link_to "Razlaga", home_razlaga_path%>
-    <%= link_to "Weeks Plan", wplans_path %>
+    <%= link_to t("home"), root_path %> 
+    <%= link_to t("Razlaga"), home_razlaga_path%>
+    <%= link_to t("Weeks Plan"), wplans_path %>
     
+
+
+<!-- Language switcher -->
+<span style="float: right;">
+<%= link_to "EN", url_for(locale: :en) %> |
+<%= link_to "SL", url_for(locale: :sl) %>
+</span>
+
 </div>

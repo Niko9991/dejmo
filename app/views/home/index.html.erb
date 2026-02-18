@@ -1,14 +1,7 @@
 
-<div class="p-6 m-4 bg-blue-500 text-white rounded-lg">
-  ✅ Tailwind works!
-</div>
-
 <h1>Home#index</h1>
 
-<p style="margin-left: 270;">Pozdavljeni tukaj bo link do nalog in ciljev</p>
+<p style="margin-left: 270;">Pozdravljeni tukaj bo link do nalog in ciljev</p>
 
 <p style="margin-left: 70;"><%= link_to "Goals", goals_path, class: "button button2" %> </p>
-
-<div class="p-6 m-4 bg-blue-500 text-white rounded-lg">
-  ✅ Tailwind works!
-</div>
+<p style="margin-left: 70;"><%= link_to "Archived Goals", goals_path(locale), class: "button button2" %> </p>
